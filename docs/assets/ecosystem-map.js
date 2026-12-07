@@ -42,8 +42,7 @@
     { name: "MilliporeSigma Lipid Nanoparticle Manufacturing", city: "Indianapolis", state: "IN", category: "Precision Fermentation", lat: 39.7684, lon: -86.1581, description: "Lipid nanoparticle manufacturing for advanced therapeutics.", url: "https://www.sigmaaldrich.com/US/en/services/contract-manufacturing/mrna-and-lnp-formulation-ctdmo-services/lipid-nanoparticle-cdmo-services" },
 
     // Radiopharmaceuticals & Nuclear Medicine
-    { name: "SpectronRx", city: "Indianapolis", state: "IN", category: "Radiopharmaceuticals", lat: 39.7684, lon: -86.1581, description: "Radiopharmaceutical development and manufacturing.", url: "https://www.spectronrx.com/" },
-    { name: "SpectronRx", city: "South Bend", state: "IN", category: "Radiopharmaceuticals", lat: 41.6764, lon: -86.2520, description: "Radiopharmaceutical development and manufacturing.", url: "https://www.spectronrx.com/" },
+    { name: "SpectronRx", city: "Indianapolis", state: "IN", category: "Radiopharmaceuticals", lat: 39.7684, lon: -86.1581, also: [{ city: "South Bend", lat: 41.6764, lon: -86.2520 }], description: "Radiopharmaceutical development and manufacturing.", url: "https://www.spectronrx.com/" },
 
     // Laboratory, Analytical & Clinical Services
     { name: "B2S Life Sciences", city: "Franklin", state: "IN", category: "Lab & Clinical Services", lat: 39.4806, lon: -86.0547, description: "Lab solutions, data analytics, and drug development consulting.", url: "https://b2slifesciences.com/" },
@@ -178,7 +177,8 @@
     { name: "South Bend", lat: 41.6764, lon: -86.2520, dx: 8, dy: -3 },
     { name: "Lafayette", lat: 40.4167, lon: -86.8753, dx: -52, dy: 0 },
     { name: "Fishers", lat: 39.9568, lon: -86.0134, dx: 9, dy: -4 },
-    { name: "Richmond", lat: 39.8289, lon: -84.8902, dx: -52, dy: 13 }
+    { name: "Richmond", lat: 39.8289, lon: -84.8902, dx: -52, dy: 13 },
+    { name: "Franklin", lat: 39.4806, lon: -86.0547, dx: 8, dy: 4 }
   ];
 
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -353,66 +353,91 @@
       return activeCat === "All Resources" || d.category === activeCat;
     });
   }
-  // Each organization gets its own small dot. Orgs sharing the same
-  // coordinates (city-center data) fan out in a tight ring around the
-  // shared point so every dot is individually visible and hoverable.
-  // Dot radii counter-scale with zoom (r/zoom) so zooming in spreads
-  // locations apart while the dots themselves stay small.
+  // One marker per city. Every location in the dataset is a city
+  // center, so fanning each organization into its own dot implied a
+  // precision the data does not have (and made Indianapolis an unreadable
+  // ring). Instead each city gets a single marker sized by how many
+  // resources it holds, labeled with the count; hover lists them and a
+  // click selects the city and its directory cards. Radii and label sizes
+  // counter-scale with zoom so markers stay crisp when zoomed in.
   var DOT_R = 2.8, RING_PAD = 2.4;
+  function locationsOf(d) {           // primary city + any additional sites
+    return [{ city: d.city, lat: d.lat, lon: d.lon }].concat(d.also || []);
+  }
+  function citiesOf(d) { return locationsOf(d).map(function (l) { return l.city; }); }
+  function markerR(n) { return n > 1 ? DOT_R + Math.sqrt(n) * 1.25 : DOT_R; }
   function applyPinScale() {
     var k = Math.max(zoom, 1);
     pinLayer.querySelectorAll("circle").forEach(function (c) {
       var base = parseFloat(c.getAttribute("data-r") || "0");
       if (base) c.setAttribute("r", (base / k).toFixed(2));
     });
+    pinLayer.querySelectorAll("text[data-fs]").forEach(function (t) {
+      t.style.fontSize = (parseFloat(t.getAttribute("data-fs")) / k).toFixed(2) + "px";
+    });
   }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function renderPins() {
     pinLayer.innerHTML = "";
-    var inState = visibleData().filter(function (d) { return !d.outOfState; });
-    // group only to compute fan offsets for identical coordinates
-    var groups = {};
-    inState.forEach(function (d) {
-      var key = d.lat.toFixed(3) + "," + d.lon.toFixed(3);
-      (groups[key] = groups[key] || []).push(d);
-    });
-    Object.keys(groups).forEach(function (key) {
-      var items = groups[key];
-      var n = items.length;
-      var gx = px(items[0].lon), gy = py(items[0].lat);
-      var fanR = n > 1 ? Math.min(3.4 + n * 0.5, 7.5) : 0;
-      items.forEach(function (d, i) {
-        var ang = (i / n) * Math.PI * 2 - Math.PI / 2;
-        var cx = gx + fanR * Math.cos(ang);
-        var cy = gy + fanR * Math.sin(ang);
-        var pin = document.createElementNS(SVGNS, "g");
-        pin.setAttribute("class", "eco-pin");
-        pin.setAttribute("tabindex", "0");
-        pin.setAttribute("role", "button");
-        pin.setAttribute("data-city", d.city);
-        pin.setAttribute("aria-label", d.name + " — " + d.city + ", " + d.state);
-        var ring = document.createElementNS(SVGNS, "circle");
-        ring.setAttribute("class", "eco-pin-ring");
-        ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
-        ring.setAttribute("data-r", DOT_R + RING_PAD); ring.setAttribute("r", DOT_R + RING_PAD);
-        var dot = document.createElementNS(SVGNS, "circle");
-        dot.setAttribute("class", "eco-pin-dot");
-        dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
-        dot.setAttribute("data-r", DOT_R); dot.setAttribute("r", DOT_R);
-        pin.appendChild(ring); pin.appendChild(dot);
-        function tipHtml() {
-          return "<h5>" + d.name + "</h5><div class='eco-tip-meta'>" + d.category + "</div><p>" + d.city + ", " + d.state + " — " + d.description + "</p>";
-        }
-        function activate() { showTip(tipHtml(), cx, cy); highlightCity(d.city); }
-        function deactivate() { hideTip(); highlightCity(selectedCity); }
-        function select() { activate(); selectCity(d.city); scrollToCity(d.city); }
-        pin.addEventListener("mouseenter", activate);
-        pin.addEventListener("mouseleave", deactivate);
-        pin.addEventListener("focus", activate);
-        pin.addEventListener("blur", deactivate);
-        pin.addEventListener("click", select);
-        pin.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
-        pinLayer.appendChild(pin);
+    // Cities closer than MERGE_DIST (viewBox units) share one marker, so
+    // e.g. Lafayette and West Lafayette don't render as two overlapping dots.
+    var MERGE_DIST = 3.5, groups = [];
+    visibleData().filter(function (d) { return !d.outOfState; }).forEach(function (d) {
+      locationsOf(d).forEach(function (loc) {
+        var x = px(loc.lon), y = py(loc.lat), g = null;
+        for (var i = 0; i < groups.length; i++) if (Math.hypot(groups[i].x - x, groups[i].y - y) < MERGE_DIST) { g = groups[i]; break; }
+        if (!g) { g = { x: x, y: y, cities: [], items: [] }; groups.push(g); }
+        if (g.cities.indexOf(loc.city) === -1) g.cities.push(loc.city);
+        if (g.items.indexOf(d) === -1) g.items.push(d);
       });
+    });
+    // draw big markers first so small neighbours stay on top and clickable
+    groups.sort(function (a, b) { return b.items.length - a.items.length; });
+    groups.forEach(function (g) {
+      var n = g.items.length, r = markerR(n), cx = g.x, cy = g.y;
+      var cities = g.cities, city = cities.join(" & ");
+      var pin = document.createElementNS(SVGNS, "g");
+      pin.setAttribute("class", "eco-pin" + (n > 1 ? " eco-pin-multi" : ""));
+      pin.setAttribute("tabindex", "0");
+      pin.setAttribute("role", "button");
+      pin.setAttribute("data-cities", cities.join("|"));
+      pin.setAttribute("aria-label", n > 1 ? city + ", IN — " + n + " resources" : g.items[0].name + " — " + city + ", IN");
+      var ring = document.createElementNS(SVGNS, "circle");
+      ring.setAttribute("class", "eco-pin-ring");
+      ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
+      ring.setAttribute("data-r", r + RING_PAD); ring.setAttribute("r", r + RING_PAD);
+      var dot = document.createElementNS(SVGNS, "circle");
+      dot.setAttribute("class", "eco-pin-dot");
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+      dot.setAttribute("data-r", r); dot.setAttribute("r", r);
+      pin.appendChild(ring); pin.appendChild(dot);
+      if (n > 1) {
+        var t = document.createElementNS(SVGNS, "text");
+        t.setAttribute("class", "eco-pin-count");
+        t.setAttribute("x", cx); t.setAttribute("y", cy);
+        t.setAttribute("data-fs", (r * 1.05).toFixed(2));
+        t.textContent = n;
+        pin.appendChild(t);
+      }
+      function tipHtml() {
+        if (n === 1) {
+          var d = g.items[0];
+          return "<h5>" + esc(d.name) + "</h5><div class='eco-tip-meta'>" + esc(d.category) + "</div><p>" + esc(city) + ", IN — " + esc(d.description) + "</p>";
+        }
+        var names = g.items.map(function (d) { return esc(d.name); });
+        var shown = names.slice(0, 6).join("<br>") + (names.length > 6 ? "<br>+ " + (names.length - 6) + " more" : "");
+        return "<h5>" + esc(city) + ", IN</h5><div class='eco-tip-meta'>" + n + " resources · click to view</div><p>" + shown + "</p>";
+      }
+      function activate() { showTip(tipHtml(), cx, cy); highlightCity(cities); }
+      function deactivate() { hideTip(); highlightCity(selectedCity); }
+      function select() { activate(); selectCity(cities); scrollToCity(cities); }
+      pin.addEventListener("mouseenter", activate);
+      pin.addEventListener("mouseleave", deactivate);
+      pin.addEventListener("focus", activate);
+      pin.addEventListener("blur", deactivate);
+      pin.addEventListener("click", select);
+      pin.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+      pinLayer.appendChild(pin);
     });
     applyPinScale();
   }
@@ -429,7 +454,7 @@
     data.forEach(function (d) {
       var item = document.createElement(d.url ? "a" : "div");
       item.className = "eco-item" + (d.outOfState ? " out-of-state" : "");
-      item.setAttribute("data-city", d.city);
+      item.setAttribute("data-cities", citiesOf(d).join("|"));
       if (d.url) {
         item.href = d.url;
         item.target = "_blank";
@@ -440,7 +465,7 @@
       item.innerHTML =
         '<span class="eco-cat">' + d.category + "</span>" +
         "<h4>" + d.name + "</h4>" +
-        '<div class="eco-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + d.city + ", " + d.state +
+        '<div class="eco-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + citiesOf(d).map(function (c) { return c + ", " + d.state; }).join(" · ") +
           (d.outOfState ? ' &nbsp;<span class="eco-oos">Out of state</span>' : "") + "</div>" +
         "<p>" + d.description + "</p>" +
         (d.url ? '<span class="eco-visit">Visit site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>' : "");
@@ -448,32 +473,31 @@
     });
   }
 
-  function highlightCity(city) {
-    listEl.querySelectorAll(".eco-item").forEach(function (it) {
-      it.classList.toggle("hl", city != null && it.getAttribute("data-city") === city);
-    });
+  // cities arguments are arrays; a card or pin matches if they share any city
+  function citiesAttr(el) { return (el.getAttribute("data-cities") || "").split("|"); }
+  function overlaps(a, b) { return !!a && !!b && a.some(function (c) { return b.indexOf(c) !== -1; }); }
+  function highlightCity(cities) {
+    listEl.querySelectorAll(".eco-item").forEach(function (it) { it.classList.toggle("hl", overlaps(cities, citiesAttr(it))); });
   }
-  function highlightPins(city) {
+  function highlightPins(cities) {
+    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) { p.classList.toggle("hl", overlaps(cities, citiesAttr(p))); });
+  }
+  function selectCity(cities) {
+    selectedCity = cities;
     pinLayer.querySelectorAll(".eco-pin").forEach(function (p) {
-      p.classList.toggle("hl", city != null && p.getAttribute("data-city") === city);
+      p.classList.toggle("sel", !!cities && citiesAttr(p).join("|") === cities.join("|"));
     });
+    highlightCity(cities);
   }
-  function selectCity(city) {
-    selectedCity = city;
-    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) {
-      p.classList.toggle("sel", city != null && p.getAttribute("data-city") === city);
-    });
-    highlightCity(city);
-  }
-  function scrollToCity(city) {
-    var first = listEl.querySelector('.eco-item[data-city="' + city + '"]');
-    if (first) first.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  function scrollToCity(cities) {
+    var cards = listEl.querySelectorAll(".eco-item");
+    for (var i = 0; i < cards.length; i++) if (overlaps(cities, citiesAttr(cards[i]))) { cards[i].scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
   }
 
-  // hovering a directory card lights up its pins on the map
+  // hovering a directory card lights up every marker for its locations
   listEl.addEventListener("mouseover", function (e) {
     var it = e.target.closest(".eco-item");
-    if (it && !it.classList.contains("out-of-state")) highlightPins(it.getAttribute("data-city"));
+    if (it && !it.classList.contains("out-of-state")) highlightPins(citiesAttr(it));
   });
   listEl.addEventListener("mouseout", function (e) {
     if (e.target.closest(".eco-item")) highlightPins(null);

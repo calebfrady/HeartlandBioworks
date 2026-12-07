@@ -130,10 +130,10 @@
 .eco-pin{cursor:pointer;}
 .eco-pin-dot{fill:var(--hb-green);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill 160ms;transform-box:fill-box;transform-origin:center;animation:ecoPop 360ms var(--hb-ease) both;}
 .eco-pin:hover .eco-pin-dot,.eco-pin:focus-visible .eco-pin-dot,.eco-pin.hl .eco-pin-dot,.eco-pin.sel .eco-pin-dot{fill:#7DD580;}
-.eco-pin:focus-visible{outline:none;}
+.eco-pin:focus,.eco-pin:focus-visible{outline:none;}  /* keyboard focus shows via .eco-pin-ring instead of a box */
 .eco-pin:hover .eco-pin-ring,.eco-pin:focus-visible .eco-pin-ring,.eco-pin.hl .eco-pin-ring,.eco-pin.sel .eco-pin-ring{opacity:1;}
 .eco-pin-ring{fill:none;stroke:#7DD580;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity 140ms;}
-.eco-pin-count{fill:#fff;font:700 11px 'Inter',system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
+.eco-pin-count{fill:#0a2036;font-family:'Inter',system-ui,sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
 @keyframes ecoPop{from{opacity:0;transform:scale(.2);}to{opacity:1;transform:scale(1);}}
 .eco-citylabel{fill:rgba(255,255,255,.95);font:700 9.5px 'Inter',system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;}
 
