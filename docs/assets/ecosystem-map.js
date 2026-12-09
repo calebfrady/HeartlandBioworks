@@ -23,47 +23,50 @@
   ];
 
   // ---- dataset (real organizations + locations) ----
+  // lat/lon are the organization's street address (approximate, block
+  // level); addr is shown in tooltips and directory cards. Entries with
+  // more than one Indiana site list the extras under `also`.
   var DATA = [
     // Drug Product Development & Manufacturing
-    { name: "INCOG BioPharma Services", city: "Fishers", state: "IN", category: "Drug Product Manufacturing", lat: 39.9568, lon: -86.0134, description: "Sterile injectable drug product development and fill-finish manufacturing.", url: "https://www.incogbiopharma.com/" },
-    { name: "KP Pharmaceutical Technology", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1653, lon: -86.5264, description: "Oral solid dose formulation, development, and manufacturing.", url: "https://kppt.com/" },
-    { name: "Labyrinth BioPharma", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1653, lon: -86.5264, description: "Drug product development and manufacturing services.", url: "https://lab-bp.com/" },
-    { name: "MilliporeSigma", city: "Indianapolis", state: "IN", category: "Drug Product Manufacturing", lat: 39.7684, lon: -86.1581, description: "Life science products and contract manufacturing services.", url: "https://www.sigmaaldrich.com/US/en/services/contract-manufacturing/mrna-and-lnp-formulation-ctdmo-services/lipid-nanoparticle-cdmo-services" },
-    { name: "Simtra BioPharma Solutions", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1653, lon: -86.5264, description: "Sterile contract manufacturing of injectable and specialty drug products.", url: "https://simtra.com/" },
-    { name: "Singota Solutions", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1653, lon: -86.5264, description: "Aseptic fill-finish and pharmaceutical development services.", url: "https://singota.com/" },
+    { name: "INCOG BioPharma Services", city: "Fishers", state: "IN", category: "Drug Product Manufacturing", lat: 39.9440, lon: -86.0065, addr: "12050 Exit Five Pkwy", description: "Sterile injectable drug product development and fill-finish manufacturing.", url: "https://www.incogbiopharma.com/" },
+    { name: "KP Pharmaceutical Technology", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1835, lon: -86.5600, addr: "1212 W. Rappel Ave.", description: "Oral solid dose formulation, development, and manufacturing.", url: "https://kppt.com/" },
+    { name: "Labyrinth BioPharma", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1630, lon: -86.5805, addr: "694 S. Landmark Ave.", description: "Drug product development and manufacturing services.", url: "https://lab-bp.com/" },
+    { name: "MilliporeSigma", city: "Indianapolis", state: "IN", category: "Drug Product Manufacturing", lat: 39.8715, lon: -86.2300, addr: "6925 Guion Rd.", description: "Life science products and contract manufacturing services.", url: "https://www.sigmaaldrich.com/US/en/services/contract-manufacturing/mrna-and-lnp-formulation-ctdmo-services/lipid-nanoparticle-cdmo-services" },
+    { name: "Simtra BioPharma Solutions", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1605, lon: -86.5745, addr: "927 S. Curry Pike", description: "Sterile contract manufacturing of injectable and specialty drug products.", url: "https://simtra.com/" },
+    { name: "Singota Solutions", city: "Bloomington", state: "IN", category: "Drug Product Manufacturing", lat: 39.1850, lon: -86.5805, addr: "4320 W. Zenith Dr.", description: "Aseptic fill-finish and pharmaceutical development services.", url: "https://singota.com/" },
 
     // Gene & Cell Therapy
-    { name: "Genezen", city: "Indianapolis", state: "IN", category: "Gene & Cell Therapy", lat: 39.7684, lon: -86.1581, description: "Viral vector and cell therapy contract development and manufacturing.", url: "https://www.genezen.com/" },
+    { name: "Genezen", city: "Indianapolis", state: "IN", category: "Gene & Cell Therapy", lat: 39.9275, lon: -86.0455, addr: "9900 Westpoint Dr.", description: "Viral vector and cell therapy contract development and manufacturing.", url: "https://www.genezen.com/" },
 
     // Precision Fermentation & Bioprocessing
-    { name: "EKF Diagnostics", city: "South Bend", state: "IN", category: "Precision Fermentation", lat: 41.6764, lon: -86.2520, description: "Precision fermentation and enzyme applications.", url: "https://www.ekfdiagnostics.com/" },
-    { name: "Evonik Lipid Innovation Center", city: "Lafayette", state: "IN", category: "Precision Fermentation", lat: 40.4167, lon: -86.8753, description: "Lipid and bioprocessing innovation and manufacturing.", url: "https://healthcare.evonik.com/en/evonik-breaks-ground-on-220-million-lipid-innovation-center-in-lafayette-indiana-197660.html" },
-    { name: "Liberation Bioindustries", city: "Richmond", state: "IN", category: "Precision Fermentation", lat: 39.8289, lon: -84.8902, description: "Precision fermentation — facility coming soon.", url: "https://liberation.bio/" },
-    { name: "MilliporeSigma Lipid Nanoparticle Manufacturing", city: "Indianapolis", state: "IN", category: "Precision Fermentation", lat: 39.7684, lon: -86.1581, description: "Lipid nanoparticle manufacturing for advanced therapeutics.", url: "https://www.sigmaaldrich.com/US/en/services/contract-manufacturing/mrna-and-lnp-formulation-ctdmo-services/lipid-nanoparticle-cdmo-services" },
+    { name: "EKF Diagnostics", city: "South Bend", state: "IN", category: "Precision Fermentation", lat: 41.7210, lon: -86.3100, addr: "6879 Enterprise Dr.", description: "Precision fermentation and enzyme applications.", url: "https://www.ekfdiagnostics.com/" },
+    { name: "Evonik Lipid Innovation Center", city: "Lafayette", state: "IN", category: "Precision Fermentation", lat: 40.3440, lon: -86.8760, addr: "1650 Lilly Rd. (Tippecanoe Laboratories)", description: "Lipid and bioprocessing innovation and manufacturing.", url: "https://healthcare.evonik.com/en/evonik-breaks-ground-on-220-million-lipid-innovation-center-in-lafayette-indiana-197660.html" },
+    { name: "Liberation Bioindustries", city: "Richmond", state: "IN", category: "Precision Fermentation", lat: 39.8105, lon: -84.8560, addr: "Midwest Industrial Park", description: "Precision fermentation — facility coming soon.", url: "https://liberation.bio/" },
+    { name: "MilliporeSigma Lipid Nanoparticle Manufacturing", city: "Indianapolis", state: "IN", category: "Precision Fermentation", lat: 39.8715, lon: -86.2300, addr: "6925 Guion Rd.", description: "Lipid nanoparticle manufacturing for advanced therapeutics.", url: "https://www.sigmaaldrich.com/US/en/services/contract-manufacturing/mrna-and-lnp-formulation-ctdmo-services/lipid-nanoparticle-cdmo-services" },
 
     // Radiopharmaceuticals & Nuclear Medicine
-    { name: "SpectronRx", city: "Indianapolis", state: "IN", category: "Radiopharmaceuticals", lat: 39.7684, lon: -86.1581, also: [{ city: "South Bend", lat: 41.6764, lon: -86.2520 }], description: "Radiopharmaceutical development and manufacturing.", url: "https://www.spectronrx.com/" },
+    { name: "SpectronRx", city: "Indianapolis", state: "IN", category: "Radiopharmaceuticals", lat: 39.9220, lon: -86.2690, addr: "9550 Zionsville Rd.", also: [{ city: "South Bend", lat: 41.7140, lon: -86.1840, addr: "17490 Dugdale Dr." }], description: "Radiopharmaceutical development and manufacturing.", url: "https://www.spectronrx.com/" },
 
     // Laboratory, Analytical & Clinical Services
-    { name: "B2S Life Sciences", city: "Franklin", state: "IN", category: "Lab & Clinical Services", lat: 39.4806, lon: -86.0547, description: "Lab solutions, data analytics, and drug development consulting.", url: "https://b2slifesciences.com/" },
-    { name: "Labcorp", city: "Indianapolis", state: "IN", category: "Lab & Clinical Services", lat: 39.7684, lon: -86.1581, description: "Biopharma nonclinical development and central lab services.", url: "https://www.labcorp.com/biopharma" },
-    { name: "Pearl Pathways", city: "Indianapolis", state: "IN", category: "Lab & Clinical Services", lat: 39.7684, lon: -86.1581, description: "Clinical, regulatory, and quality compliance services.", url: "https://www.pearlpathways.com/" },
-    { name: "Quantigen", city: "Indianapolis", state: "IN", category: "Lab & Clinical Services", lat: 39.7684, lon: -86.1581, description: "CRO offering sample-to-answer method development and validation.", url: "https://www.quantigen.com/" },
+    { name: "B2S Life Sciences", city: "Franklin", state: "IN", category: "Lab & Clinical Services", lat: 39.4808, lon: -86.0540, addr: "97 E. Monroe St.", description: "Lab solutions, data analytics, and drug development consulting.", url: "https://b2slifesciences.com/" },
+    { name: "Labcorp", city: "Indianapolis", state: "IN", category: "Lab & Clinical Services", lat: 39.7590, lon: -86.2680, addr: "8211 SciCor Dr.", description: "Biopharma nonclinical development and central lab services.", url: "https://www.labcorp.com/biopharma" },
+    { name: "Pearl Pathways", city: "Indianapolis", state: "IN", category: "Lab & Clinical Services", lat: 39.9245, lon: -86.1570, addr: "9333 N. Meridian St.", description: "Clinical, regulatory, and quality compliance services.", url: "https://www.pearlpathways.com/" },
+    { name: "Quantigen", city: "Fishers", state: "IN", category: "Lab & Clinical Services", lat: 39.9560, lon: -86.0195, addr: "10300 Kincaid Dr.", description: "CRO offering sample-to-answer method development and validation.", url: "https://www.quantigen.com/" },
     { name: "Cenetron", city: "Austin", state: "TX", category: "Lab & Clinical Services", lat: 30.2672, lon: -97.7431, outOfState: true, description: "Complete central laboratory services (out-of-state partner).", url: "https://versiticlinicaltrials.org/about-us/our-brands/cenetron" },
 
     // Workforce & Training
-    { name: "Purdue University", city: "West Lafayette", state: "IN", category: "Workforce & Training", lat: 40.4259, lon: -86.9081, description: "Research university and biomanufacturing workforce training partner.", url: "https://www.purdue.edu/" },
-    { name: "Indiana University", city: "Bloomington", state: "IN", category: "Workforce & Training", lat: 39.1653, lon: -86.5264, description: "Research university and life sciences workforce partner.", url: "https://www.iu.edu/" },
-    { name: "Ivy Tech Community College", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7684, lon: -86.1581, description: "Statewide community college delivering biomanufacturing credentials.", url: "https://www.ivytech.edu/" },
-    { name: "EmployIndy", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7684, lon: -86.1581, description: "Workforce development board connecting talent to careers.", url: "https://employindy.org/" },
-    { name: "Heartland BioWorks HQ (planned)", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7684, lon: -86.1581, description: "Planned 27,000 sq. ft. headquarters and hands-on training facility at 16 Tech.", url: "https://www.heartlandbioworks.com/" },
+    { name: "Purdue University", city: "West Lafayette", state: "IN", category: "Workforce & Training", lat: 40.4237, lon: -86.9212, addr: "West Lafayette campus", description: "Research university and biomanufacturing workforce training partner.", url: "https://www.purdue.edu/" },
+    { name: "Indiana University", city: "Bloomington", state: "IN", category: "Workforce & Training", lat: 39.1660, lon: -86.5265, addr: "Bloomington campus", description: "Research university and life sciences workforce partner.", url: "https://www.iu.edu/" },
+    { name: "Ivy Tech Community College", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7935, lon: -86.1588, addr: "50 W. Fall Creek Pkwy N. Dr.", description: "Statewide community college delivering biomanufacturing credentials.", url: "https://www.ivytech.edu/" },
+    { name: "EmployIndy", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7676, lon: -86.1600, addr: "101 W. Washington St.", description: "Workforce development board connecting talent to careers.", url: "https://employindy.org/" },
+    { name: "Heartland BioWorks HQ (planned)", city: "Indianapolis", state: "IN", category: "Workforce & Training", lat: 39.7872, lon: -86.1795, addr: "16 Tech Innovation District, Indiana Ave. at Fall Creek", description: "Planned 27,000 sq. ft. headquarters and hands-on training facility at 16 Tech.", url: "https://www.heartlandbioworks.com/" },
 
     // Commercialization & Innovation
-    { name: "Applied Research Institute", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7684, lon: -86.1581, description: "Lead organization powering Heartland BioWorks.", url: "https://ari-for-review.vercel.app" },
-    { name: "BioCrossroads", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7684, lon: -86.1581, description: "Indiana life sciences initiative advancing the bioeconomy.", url: "https://biocrossroads.com/" },
-    { name: "16 Tech Innovation District", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7843, lon: -86.1760, description: "Innovation district and home of the planned Heartland BioWorks HQ.", url: "https://16tech.com/" },
-    { name: "Heartland BioWorks BioLaunch", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7684, lon: -86.1581, description: "Commercialization and innovation support for biotech solutions.", url: "https://www.heartlandbioworks.com/" },
-    { name: "Heartland BioWorks BioCAN", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7684, lon: -86.1581, description: "BioResource Coordination and Access Network connecting innovators with Indiana CDMOs, labs, and scale-up resources.", url: "https://www.heartlandbioworks.com/" }
+    { name: "Applied Research Institute", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7858, lon: -86.1778, addr: "1250 Indiana Ave., 16 Tech", description: "Lead organization powering Heartland BioWorks.", url: "https://ari-for-review.vercel.app" },
+    { name: "BioCrossroads", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7838, lon: -86.1750, addr: "1210 Waterway Blvd., 16 Tech", description: "Indiana life sciences initiative advancing the bioeconomy.", url: "https://biocrossroads.com/" },
+    { name: "16 Tech Innovation District", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7843, lon: -86.1760, addr: "1220 Waterway Blvd.", description: "Innovation district and home of the planned Heartland BioWorks HQ.", url: "https://16tech.com/" },
+    { name: "Heartland BioWorks BioLaunch", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7858, lon: -86.1778, addr: "1250 Indiana Ave., 16 Tech", description: "Commercialization and innovation support for biotech solutions.", url: "https://www.heartlandbioworks.com/" },
+    { name: "Heartland BioWorks BioCAN", city: "Indianapolis", state: "IN", category: "Commercialization & Innovation", lat: 39.7858, lon: -86.1778, addr: "1250 Indiana Ave., 16 Tech", description: "BioResource Coordination and Access Network connecting innovators with Indiana CDMOs, labs, and scale-up resources.", url: "https://www.heartlandbioworks.com/" }
   ];
 
   // ---- real Indiana vector (county paths) + lat/long projection ----
@@ -183,7 +186,6 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   var activeCat = "All Resources";
-  var selectedCity = null;
 
   // ---- build DOM shell ----
   mount.innerHTML =
@@ -192,7 +194,8 @@
       '<div class="eco-grid">' +
         '<div class="eco-mapwrap">' +
           '<div class="eco-tip" role="status" aria-live="polite"></div>' +
-          '<div class="eco-hint" aria-hidden="true">Ctrl + scroll to zoom &middot; drag to pan</div>' +
+          '<div class="eco-hint" aria-hidden="true">Click a marker to zoom in &middot; Ctrl + scroll to zoom &middot; drag to pan</div>' +
+          '<button type="button" class="eco-back" hidden>&larr; Back to Indiana</button>' +
         '</div>' +
         '<div class="eco-panel">' +
           '<div class="eco-panel-head">' +
@@ -247,6 +250,9 @@
   var labelLayer = document.createElementNS(SVGNS, "g");
   CITY_LABELS.forEach(function (c) {
     var t = document.createElementNS(SVGNS, "text");
+    // anchor + offset are stored so the offset can shrink with zoom
+    t.setAttribute("data-x", px(c.lon).toFixed(2)); t.setAttribute("data-y", py(c.lat).toFixed(2));
+    t.setAttribute("data-dx", c.dx); t.setAttribute("data-dy", c.dy);
     t.setAttribute("x", (px(c.lon) + c.dx).toFixed(1));
     t.setAttribute("y", (py(c.lat) + c.dy).toFixed(1));
     t.setAttribute("class", "eco-citylabel");
@@ -263,7 +269,9 @@
   mapWrap.appendChild(svg);
 
   // ---- zoom + pan ----
-  var zoom = 1, minZoom = 1, maxZoom = 4, panX = 0, panY = 0;
+  var zoom = 1, minZoom = 1, maxZoom = 18, panX = 0, panY = 0;
+  var backBtn = mount.querySelector(".eco-back");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function clampPan() {
     var minX = VB_W - VB_W * zoom, minY = VB_H - VB_H * zoom;
     panX = Math.min(0, Math.max(minX, panX));
@@ -272,19 +280,47 @@
   function applyTransform() {
     world.setAttribute("transform", "translate(" + panX.toFixed(2) + " " + panY.toFixed(2) + ") scale(" + zoom.toFixed(3) + ")");
     svg.classList.toggle("eco-zoomed", zoom > 1.001);
+    svg.classList.toggle("eco-citylevel", zoom > 3.2);   // hides city names once org labels take over
+    if (backBtn) backBtn.hidden = zoom <= 1.001;
     if (typeof applyPinScale === "function") applyPinScale();
   }
-  function zoomTo(nz, cx, cy) {
+  // Set zoom so that viewBox point (cx,cy) stays under the same world point.
+  function setZoomAt(nz, cx, cy) {
     nz = Math.min(maxZoom, Math.max(minZoom, nz));
     if (cx == null) { cx = VB_W / 2; cy = VB_H / 2; }
     var wx = (cx - panX) / zoom, wy = (cy - panY) / zoom;
     panX = cx - wx * nz; panY = cy - wy * nz;
     zoom = nz; clampPan(); applyTransform();
   }
+  function zoomTo(nz, cx, cy) { setZoomAt(nz, cx, cy); renderPins(false); }
+  // Animate to a view where world point (wx,wy) sits at the map centre at zoom nz.
+  var animId = 0;
+  function flyTo(wx, wy, nz, done) {
+    nz = Math.min(maxZoom, Math.max(minZoom, nz));
+    var z0 = zoom, x0 = panX, y0 = panY;
+    var x1 = VB_W / 2 - wx * nz, y1 = VB_H / 2 - wy * nz;
+    // clamp the destination the same way clampPan would
+    x1 = Math.min(0, Math.max(VB_W - VB_W * nz, x1));
+    y1 = Math.min(0, Math.max(VB_H - VB_H * nz, y1));
+    if (reduceMotion) { zoom = nz; panX = x1; panY = y1; applyTransform(); renderPins(true); if (done) done(); return; }
+    var t0 = performance.now(), dur = 520, id = ++animId;
+    pinLayer.classList.add("eco-flying");
+    function frame(now) {
+      if (id !== animId) return;
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      zoom = z0 + (nz - z0) * e; panX = x0 + (x1 - x0) * e; panY = y0 + (y1 - y0) * e;
+      applyTransform();
+      if (t < 1) requestAnimationFrame(frame);
+      else { pinLayer.classList.remove("eco-flying"); renderPins(true); if (done) done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function resetView() { hideTip(); select(null); flyTo(VB_W / 2, VB_H / 2, 1); }
   function clientToVB(clientX, clientY) {
     var r = svg.getBoundingClientRect();
     return { x: (clientX - r.left) / r.width * VB_W, y: (clientY - r.top) / r.height * VB_H };
   }
+  if (backBtn) backBtn.addEventListener("click", resetView);
   // zoom buttons
   var ctrl = document.createElement("div");
   ctrl.className = "eco-zoom-ctrl";
@@ -296,10 +332,10 @@
   ctrl.addEventListener("click", function (e) {
     var btn = e.target.closest(".eco-zoom-btn"); if (!btn) return;
     var z = btn.getAttribute("data-z");
-    if (z === "in") zoomTo(zoom * 1.5);
-    else if (z === "out") zoomTo(zoom / 1.5);
-    else { zoom = 1; panX = 0; panY = 0; applyTransform(); }
     hideTip();
+    if (z === "in") zoomTo(zoom * 1.6);
+    else if (z === "out") zoomTo(zoom / 1.6);
+    else resetView();
   });
   // wheel zoom toward the cursor
   svg.addEventListener("wheel", function (e) {
@@ -310,18 +346,19 @@
     hideTip();
   }, { passive: false });
   // drag to pan (only meaningful when zoomed in)
-  var dragging = false, lastX = 0, lastY = 0;
+  var dragging = false, moved = false, lastX = 0, lastY = 0;
   svg.addEventListener("pointerdown", function (e) {
     if (zoom <= 1) return;
-    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
     try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     svg.classList.add("eco-grabbing");
   });
   svg.addEventListener("pointermove", function (e) {
     if (!dragging) return;
     var r = svg.getBoundingClientRect();
-    panX += (e.clientX - lastX) * (VB_W / r.width);
-    panY += (e.clientY - lastY) * (VB_H / r.height);
+    var dx = (e.clientX - lastX) * (VB_W / r.width), dy = (e.clientY - lastY) * (VB_H / r.height);
+    if (Math.abs(dx) + Math.abs(dy) > 0.5) moved = true;
+    panX += dx; panY += dy;
     lastX = e.clientX; lastY = e.clientY;
     clampPan(); applyTransform();
   });
@@ -329,6 +366,7 @@
     if (!dragging) return;
     dragging = false; svg.classList.remove("eco-grabbing");
     try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (moved && zoom > LABEL_ZOOM) renderPins(false);   // re-flow labels for the new edges
   }
   svg.addEventListener("pointerup", endDrag);
   svg.addEventListener("pointercancel", endDrag);
@@ -347,22 +385,32 @@
   }
   function hideTip() { tip.classList.remove("show"); }
 
-  // ---- render pins for current category (in-state, clustered by city) ----
+  // ---- render pins for current category ----
   function visibleData() {
     return DATA.filter(function (d) {
       return activeCat === "All Resources" || d.category === activeCat;
     });
   }
-  // One marker per city. Every location in the dataset is a city
-  // center, so fanning each organization into its own dot implied a
-  // precision the data does not have (and made Indianapolis an unreadable
-  // ring). Instead each city gets a single marker sized by how many
-  // resources it holds, labeled with the count; hover lists them and a
-  // click selects the city and its directory cards. Radii and label sizes
-  // counter-scale with zoom so markers stay crisp when zoomed in.
-  var DOT_R = 2.8, RING_PAD = 2.4;
-  function locationsOf(d) {           // primary city + any additional sites
-    return [{ city: d.city, lat: d.lat, lon: d.lon }].concat(d.also || []);
+  DATA.forEach(function (d, i) { d.id = i; });
+  // Markers cluster by distance on screen, not by city: at the state view
+  // a whole city collapses into one numbered marker, and as the map zooms
+  // in the cluster breaks apart until every organization sits on its own
+  // street location. Clicking a cluster flies the map in far enough to
+  // split it; clicking a single dot flies in to its address. Radii and
+  // label sizes counter-scale with zoom so markers stay crisp.
+  var DOT_R = 2.8, RING_PAD = 2.4, MERGE_DIST = 9;   // viewBox units on screen
+  var CITY_SPLIT = 2.2;   // below this zoom, one marker per city at the city centre
+  var CITY_ZOOM = 9;      // what a "city view" means when flying to a single site
+  var STACK_ZOOM = CITY_ZOOM * 0.8;   // from here on, nearby sites stack as a labelled list
+  var STACK_DIST = 45;    // sites within this on-screen distance (viewBox units) share one stack
+  var LABEL_ZOOM = 3.2;   // site name labels appear above this zoom
+  var LABEL_FS = 8.6;     // label font size on screen (viewBox units)
+  // city centres anchor the state-level markers (and the city labels)
+  var CITY_CENTERS = {};
+  CITY_LABELS.forEach(function (c) { CITY_CENTERS[c.name] = { x: px(c.lon), y: py(c.lat) }; });
+  CITY_CENTERS["West Lafayette"] = { x: px(-86.9081), y: py(40.4259) };
+  function locationsOf(d) {           // primary site + any additional sites
+    return [{ city: d.city, lat: d.lat, lon: d.lon, addr: d.addr }].concat(d.also || []);
   }
   function citiesOf(d) { return locationsOf(d).map(function (l) { return l.city; }); }
   function markerR(n) { return n > 1 ? DOT_R + Math.sqrt(n) * 1.25 : DOT_R; }
@@ -374,72 +422,258 @@
     });
     pinLayer.querySelectorAll("text[data-fs]").forEach(function (t) {
       t.style.fontSize = (parseFloat(t.getAttribute("data-fs")) / k).toFixed(2) + "px";
+      if (t.hasAttribute("data-dx")) t.setAttribute("x", (parseFloat(t.getAttribute("data-x")) + parseFloat(t.getAttribute("data-dx")) / k).toFixed(2));
+      if (t.hasAttribute("data-dy")) t.setAttribute("y", (parseFloat(t.getAttribute("data-y")) + parseFloat(t.getAttribute("data-dy")) / k).toFixed(2));
+    });
+    labelLayer.querySelectorAll("text").forEach(function (t) {
+      t.style.fontSize = (9.5 / k).toFixed(2) + "px";
+      t.setAttribute("x", (parseFloat(t.getAttribute("data-x")) + parseFloat(t.getAttribute("data-dx")) / k).toFixed(2));
+      t.setAttribute("y", (parseFloat(t.getAttribute("data-y")) + parseFloat(t.getAttribute("data-dy")) / k).toFixed(2));
     });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function renderPins() {
-    pinLayer.innerHTML = "";
-    // Cities closer than MERGE_DIST (viewBox units) share one marker, so
-    // e.g. Lafayette and West Lafayette don't render as two overlapping dots.
-    var MERGE_DIST = 3.5, groups = [];
+  // group visible in-state sites by on-screen proximity at the current zoom
+  function clusterSites() {
+    var byCity = zoom < CITY_SPLIT;
+    // at city level the merge range widens so neighbours a block or two
+    // apart become one stacked list instead of a tangle of labels
+    var thr = (zoom >= STACK_ZOOM ? STACK_DIST : MERGE_DIST) / Math.max(zoom, 1), groups = [];
     visibleData().filter(function (d) { return !d.outOfState; }).forEach(function (d) {
       locationsOf(d).forEach(function (loc) {
         var x = px(loc.lon), y = py(loc.lat), g = null;
-        for (var i = 0; i < groups.length; i++) if (Math.hypot(groups[i].x - x, groups[i].y - y) < MERGE_DIST) { g = groups[i]; break; }
-        if (!g) { g = { x: x, y: y, cities: [], items: [] }; groups.push(g); }
+        // state view: group by city name, placed at the city centre;
+        // nearby cities (Lafayette / West Lafayette) still share a marker
+        var kx = byCity && CITY_CENTERS[loc.city] ? CITY_CENTERS[loc.city].x : x;
+        var ky = byCity && CITY_CENTERS[loc.city] ? CITY_CENTERS[loc.city].y : y;
+        // join the nearest group within range (not the first found), so a
+        // site between two groups lands with its real neighbours
+        var best = thr;
+        for (var i = 0; i < groups.length; i++) { var dd = Math.hypot(groups[i].kx - kx, groups[i].ky - ky); if (dd < best) { best = dd; g = groups[i]; } }
+        if (!g) { g = { kx: kx, ky: ky, x: kx, y: ky, cities: [], sites: [], spread: 0 }; groups.push(g); }
+        g.sites.push({ d: d, loc: loc, x: x, y: y });
         if (g.cities.indexOf(loc.city) === -1) g.cities.push(loc.city);
-        if (g.items.indexOf(d) === -1) g.items.push(d);
       });
     });
-    // draw big markers first so small neighbours stay on top and clickable
-    groups.sort(function (a, b) { return b.items.length - a.items.length; });
-    groups.forEach(function (g) {
-      var n = g.items.length, r = markerR(n), cx = g.x, cy = g.y;
-      var cities = g.cities, city = cities.join(" & ");
-      var pin = document.createElementNS(SVGNS, "g");
-      pin.setAttribute("class", "eco-pin" + (n > 1 ? " eco-pin-multi" : ""));
-      pin.setAttribute("tabindex", "0");
-      pin.setAttribute("role", "button");
-      pin.setAttribute("data-cities", cities.join("|"));
-      pin.setAttribute("aria-label", n > 1 ? city + ", IN — " + n + " resources" : g.items[0].name + " — " + city + ", IN");
-      var ring = document.createElementNS(SVGNS, "circle");
-      ring.setAttribute("class", "eco-pin-ring");
-      ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
-      ring.setAttribute("data-r", r + RING_PAD); ring.setAttribute("r", r + RING_PAD);
-      var dot = document.createElementNS(SVGNS, "circle");
-      dot.setAttribute("class", "eco-pin-dot");
-      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
-      dot.setAttribute("data-r", r); dot.setAttribute("r", r);
-      pin.appendChild(ring); pin.appendChild(dot);
-      if (n > 1) {
-        var t = document.createElementNS(SVGNS, "text");
-        t.setAttribute("class", "eco-pin-count");
-        t.setAttribute("x", cx); t.setAttribute("y", cy);
-        t.setAttribute("data-fs", (r * 1.05).toFixed(2));
-        t.textContent = n;
-        pin.appendChild(t);
-      }
-      function tipHtml() {
-        if (n === 1) {
-          var d = g.items[0];
-          return "<h5>" + esc(d.name) + "</h5><div class='eco-tip-meta'>" + esc(d.category) + "</div><p>" + esc(city) + ", IN — " + esc(d.description) + "</p>";
+    // merge groups whose centroids still fall within range of one another,
+    // so a site that joined late does not leave two half-stacks side by side
+    if (!byCity) {
+      var merged = true;
+      var centroid = function (g) {
+        var n = g.sites.length;
+        g.kx = g.sites.reduce(function (a, s) { return a + s.x; }, 0) / n;
+        g.ky = g.sites.reduce(function (a, s) { return a + s.y; }, 0) / n;
+      };
+      groups.forEach(centroid);
+      while (merged) {
+        merged = false;
+        outer: for (var a = 0; a < groups.length; a++) for (var b = a + 1; b < groups.length; b++) {
+          if (Math.hypot(groups[a].kx - groups[b].kx, groups[a].ky - groups[b].ky) < thr) {
+            groups[a].sites = groups[a].sites.concat(groups[b].sites);
+            groups[b].cities.forEach(function (c) { if (groups[a].cities.indexOf(c) === -1) groups[a].cities.push(c); });
+            groups.splice(b, 1); centroid(groups[a]); merged = true; break outer;
+          }
         }
-        var names = g.items.map(function (d) { return esc(d.name); });
-        var shown = names.slice(0, 6).join("<br>") + (names.length > 6 ? "<br>+ " + (names.length - 6) + " more" : "");
-        return "<h5>" + esc(city) + ", IN</h5><div class='eco-tip-meta'>" + n + " resources · click to view</div><p>" + shown + "</p>";
       }
-      function activate() { showTip(tipHtml(), cx, cy); highlightCity(cities); }
-      function deactivate() { hideTip(); highlightCity(selectedCity); }
-      function select() { activate(); selectCity(cities); scrollToCity(cities); }
-      pin.addEventListener("mouseenter", activate);
-      pin.addEventListener("mouseleave", deactivate);
-      pin.addEventListener("focus", activate);
-      pin.addEventListener("blur", deactivate);
-      pin.addEventListener("click", select);
-      pin.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
-      pinLayer.appendChild(pin);
+    }
+    groups.forEach(function (g) {
+      var n = g.sites.length;
+      // centre the marker on its sites (or the city centre at state level)
+      // and note how far apart the sites really are
+      if (!byCity || n === 1) {
+        g.x = g.sites.reduce(function (a, s) { return a + s.x; }, 0) / n;
+        g.y = g.sites.reduce(function (a, s) { return a + s.y; }, 0) / n;
+      }
+      g.spread = Math.max.apply(null, g.sites.map(function (s) { return Math.hypot(s.x - g.x, s.y - g.y); }));
+      g.ids = g.sites.map(function (s) { return s.d.id; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; });
     });
+    return groups;
+  }
+  function siteTip(site) {
+    var d = site.d, loc = site.loc;
+    var where = (loc.addr ? esc(loc.addr) + "<br>" : "") + esc(loc.city) + ", " + esc(d.state);
+    return "<h5>" + esc(d.name) + "</h5><div class='eco-tip-meta'>" + esc(d.category) + "</div><p class='eco-tip-addr'>" + where + "</p><p>" + esc(d.description) + "</p>";
+  }
+  function makePin(cls, cx, cy, r, label) {
+    var pin = document.createElementNS(SVGNS, "g");
+    pin.setAttribute("class", "eco-pin " + cls);
+    pin.setAttribute("tabindex", "0");
+    pin.setAttribute("role", "button");
+    pin.setAttribute("aria-label", label);
+    var ring = document.createElementNS(SVGNS, "circle");
+    ring.setAttribute("class", "eco-pin-ring");
+    ring.setAttribute("cx", cx); ring.setAttribute("cy", cy);
+    ring.setAttribute("data-r", r + RING_PAD); ring.setAttribute("r", r + RING_PAD);
+    var dot = document.createElementNS(SVGNS, "circle");
+    dot.setAttribute("class", "eco-pin-dot");
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+    dot.setAttribute("data-r", r); dot.setAttribute("r", r);
+    pin.appendChild(ring); pin.appendChild(dot);
+    return pin;
+  }
+  function wirePin(pin, onEnter, onLeave, onSelect) {
+    pin.addEventListener("mouseenter", onEnter);
+    pin.addEventListener("mouseleave", onLeave);
+    pin.addEventListener("focus", onEnter);
+    pin.addEventListener("blur", onLeave);
+    pin.addEventListener("click", function () { if (!moved) onSelect(); });
+    pin.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); } });
+  }
+  // Several organizations at one address (e.g. 16 Tech) can never be
+  // separated by zooming, so once the map is at city level they fan out.
+  function wouldFan(g, z) { return z >= STACK_ZOOM; }
+  function renderPins(animate) {
+    pinLayer.innerHTML = "";
+    pinLayer.classList.toggle("eco-still", !animate);
+    var groups = clusterSites();
+    // draw big markers first so small neighbours stay on top and clickable
+    groups.sort(function (a, b) { return b.sites.length - a.sites.length; });
+    groups.forEach(function (g) {
+      var n = g.sites.length;
+      if (n > 1 && wouldFan(g, zoom)) {
+        // stacked in a short column at the shared point, names to the right
+        var step = (LABEL_FS * 1.25 + 3.5) / zoom;
+        var ordered = g.sites.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+        ordered.forEach(function (site, i) { drawSite(site, g.x, g.y + (i - (n - 1) / 2) * step, 0); });
+        return;
+      }
+      if (n === 1) { drawSite(g.sites[0], g.x, g.y); return; }
+      drawCluster(g);
+    });
+    placeLabels();
     applyPinScale();
+  }
+  // Site labels are laid out in screen space after every render: each tries
+  // right, left, above and below its dot and takes the first slot that stays
+  // inside the map and clear of labels already placed, so names never pile
+  // up on one another or run off the right edge.
+  var pendingLabels = [];
+  function placeLabels() {
+    if (!pendingLabels.length) return;
+    var fs = LABEL_FS, h = fs * 1.25, gap = DOT_R + 3.2, placed = [];
+    var screenX = function (wx) { return panX + wx * zoom; }, screenY = function (wy) { return panY + wy * zoom; };
+    // nearest-to-centre first so crowded middles settle before the fringe
+    pendingLabels.sort(function (a, b) {
+      if ((a.pref != null) !== (b.pref != null)) return a.pref != null ? -1 : 1;
+      var da = Math.abs(screenX(a.cx) - VB_W / 2) + Math.abs(screenY(a.cy) - VB_H / 2);
+      var db = Math.abs(screenX(b.cx) - VB_W / 2) + Math.abs(screenY(b.cy) - VB_H / 2);
+      return da - db;
+    });
+    // every dot is an obstacle too, so a label never covers a neighbour
+    pendingLabels.forEach(function (l) {
+      var sx = screenX(l.cx), sy = screenY(l.cy), r = DOT_R + RING_PAD;
+      placed.push({ x1: sx - r, y1: sy - r, x2: sx + r, y2: sy + r, dot: true });
+    });
+    placed.push({ x1: -9999, y1: VB_H - 22, x2: 130, y2: VB_H + 9999 });   // the hint pill, bottom left
+    function overlap(b) {
+      var a = 0;
+      placed.forEach(function (o) {
+        var w = Math.min(b.x2, o.x2) - Math.max(b.x1, o.x1), hh = Math.min(b.y2, o.y2) - Math.max(b.y1, o.y1);
+        if (w > 0 && hh > 0) a += w * hh * (o.dot ? 8 : 1);   // covering a dot is worst
+      });
+      if (b.x1 < 0) a += (0 - b.x1) * h; if (b.x2 > VB_W) a += (b.x2 - VB_W) * h;
+      if (b.y1 < 0) a += (0 - b.y1) * h; if (b.y2 > VB_H) a += (b.y2 - VB_H) * h;
+      return a;
+    }
+    pendingLabels = pendingLabels.filter(function (l) {   // no label for a dot that is off the map
+      var sx = screenX(l.cx), sy = screenY(l.cy), on = sx > 0 && sx < VB_W && sy > 0 && sy < VB_H;
+      if (!on) l.el.setAttribute("display", "none");
+      return on;
+    });
+    pendingLabels.forEach(function (l) {
+      var sx = screenX(l.cx), sy = screenY(l.cy), w = l.text.length * fs * 0.6 + 2, pad = 1.2;
+      var dg = gap * 0.8, vy = gap + 1.5;
+      function slot(anchor, dx, dy) {
+        var x1 = anchor === "start" ? sx + dx : anchor === "end" ? sx + dx - w : sx + dx - w / 2;
+        return { anchor: anchor, dx: dx, dy: dy, box: { x1: x1 - pad, y1: sy + dy - h / 2 - pad, x2: x1 + w + pad, y2: sy + dy + h / 2 + pad } };
+      }
+      var cands = [
+        slot("start", gap, 0), slot("end", -gap, 0), slot("middle", 0, -vy), slot("middle", 0, vy),
+        slot("start", dg, -vy * 0.85), slot("start", dg, vy * 0.85), slot("end", -dg, -vy * 0.85), slot("end", -dg, vy * 0.85)
+      ];
+      if (l.pref) cands.unshift(cands.splice(l.pref, 1)[0]);   // preferred side first
+      var best = null, bestA = Infinity;
+      for (var i = 0; i < cands.length; i++) {
+        var a = overlap(cands[i].box);
+        if (a < bestA) { best = cands[i]; bestA = a; }
+        if (a === 0) break;
+      }
+      l.el.setAttribute("text-anchor", best.anchor);
+      l.el.setAttribute("data-dx", best.dx.toFixed(2)); l.el.setAttribute("data-dy", best.dy.toFixed(2));
+      placed.push(best.box);
+    });
+    pendingLabels = [];
+  }
+  function shortName(name) {   // map labels only; cards and tooltips keep the full name
+    if (name.length <= 32) return name;
+    var cut = name.slice(0, 30), sp = cut.lastIndexOf(" ");
+    return (sp > 18 ? cut.slice(0, sp) : cut) + "\u2026";
+  }
+  function drawSite(site, cx, cy, pref) {
+    var d = site.d;
+    var pin = makePin("eco-pin-site", cx, cy, DOT_R, d.name + " — " + (site.loc.addr ? site.loc.addr + ", " : "") + site.loc.city + ", " + d.state);
+    pin.setAttribute("data-ids", d.id);
+    if (zoom > LABEL_ZOOM) {     // name label once there is room for it
+      var t = document.createElementNS(SVGNS, "text");
+      t.setAttribute("class", "eco-sitelabel");
+      t.setAttribute("data-x", cx.toFixed(2)); t.setAttribute("data-y", cy.toFixed(2));
+      t.setAttribute("data-dx", DOT_R + 3.2); t.setAttribute("data-dy", "0");
+      t.setAttribute("x", cx); t.setAttribute("y", cy);
+      t.setAttribute("data-fs", LABEL_FS);
+      pendingLabels.push({ el: t, cx: cx, cy: cy, text: shortName(d.name), pref: pref });
+      t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke", "#0a2036"); t.setAttribute("stroke-width", (1.1 / zoom).toFixed(2)); t.setAttribute("stroke-linejoin", "round");
+      t.textContent = shortName(d.name);
+      pin.appendChild(t);
+    }
+    function enter() { showTip(siteTip(site), cx, cy); highlightCards([d.id]); }
+    function leave() { hideTip(); highlightCards(selectedIds); }
+    function choose() {
+      select([d.id]); scrollToIds([d.id]);
+      if (zoom < CITY_ZOOM) flyTo(cx, cy, CITY_ZOOM, function () { showTip(siteTip(site), cx, cy); });
+      else showTip(siteTip(site), cx, cy);
+    }
+    wirePin(pin, enter, leave, choose);
+    pinLayer.appendChild(pin);
+  }
+  function drawCluster(g) {
+    var n = g.sites.length, r = markerR(n), cx = g.x, cy = g.y;
+    var city = g.cities.join(" & ");
+    var pin = makePin("eco-pin-multi", cx, cy, r, city + ", IN — " + n + " resources, click to zoom in");
+    pin.setAttribute("data-ids", g.ids.join("|"));
+    var t = document.createElementNS(SVGNS, "text");
+    t.setAttribute("class", "eco-pin-count");
+    t.setAttribute("x", cx); t.setAttribute("y", cy);
+    t.setAttribute("data-fs", (r * 1.05).toFixed(2));
+    t.textContent = n;
+    pin.appendChild(t);
+    function tipHtml() {
+      var names = g.sites.map(function (s) { return esc(s.d.name); });
+      var shown = names.slice(0, 6).join("<br>") + (names.length > 6 ? "<br>+ " + (names.length - 6) + " more" : "");
+      return "<h5>" + esc(city) + ", IN</h5><div class='eco-tip-meta'>" + n + " resources · click to zoom in</div><p>" + shown + "</p>";
+    }
+    function enter() { showTip(tipHtml(), cx, cy); highlightCards(g.ids); }
+    function leave() { hideTip(); highlightCards(selectedIds); }
+    function choose() {
+      hideTip(); select(g.ids); scrollToIds(g.ids);
+      // zoom just far enough that the sites separate (or to city level if
+      // they share one address), never past maxZoom
+      var nz, tx = cx, ty = cy;
+      if (g.spread < 0.15) nz = CITY_ZOOM;
+      else {
+        var xs = g.sites.map(function (s) { return s.x; }), ys = g.sites.map(function (s) { return s.y; });
+        var bw = Math.max.apply(null, xs) - Math.min.apply(null, xs), bh = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+        tx = (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2;      // centre on the sites themselves
+        ty = (Math.max.apply(null, ys) + Math.min.apply(null, ys)) / 2;
+        nz = Math.min(VB_W / (bw + 30), VB_H / (bh + 30));   // fit with margin
+        nz = Math.max(nz, CITY_SPLIT + 0.1);                  // past the city-level view
+        nz = Math.max(nz, zoom * 1.8);                        // always a visible step in
+        nz = Math.max(nz, MERGE_DIST / (2 * g.spread) * 1.15); // far enough that the cluster splits
+      }
+      nz = Math.min(maxZoom, nz);
+      if (wouldFan(g, nz)) tx += 40 / nz;   // land the stack left of centre, leaving room for its names
+      flyTo(tx, ty, nz);
+    }
+    wirePin(pin, enter, leave, choose);
+    pinLayer.appendChild(pin);
   }
 
   // ---- resource panel ----
@@ -454,7 +688,7 @@
     data.forEach(function (d) {
       var item = document.createElement(d.url ? "a" : "div");
       item.className = "eco-item" + (d.outOfState ? " out-of-state" : "");
-      item.setAttribute("data-cities", citiesOf(d).join("|"));
+      item.setAttribute("data-id", d.id);
       if (d.url) {
         item.href = d.url;
         item.target = "_blank";
@@ -462,62 +696,62 @@
       } else {
         item.tabIndex = 0;
       }
+      var where = locationsOf(d).map(function (l) { return (l.addr && !d.outOfState ? esc(l.addr) + ", " : "") + esc(l.city) + ", " + esc(d.state); }).join(" &middot; ");
       item.innerHTML =
         '<span class="eco-cat">' + d.category + "</span>" +
         "<h4>" + d.name + "</h4>" +
-        '<div class="eco-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + citiesOf(d).map(function (c) { return c + ", " + d.state; }).join(" · ") +
-          (d.outOfState ? ' &nbsp;<span class="eco-oos">Out of state</span>' : "") + "</div>" +
+        '<div class="eco-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>' + where +
+          (d.outOfState ? ' &nbsp;<span class="eco-oos">Out of state</span>' : "") + "</span></div>" +
         "<p>" + d.description + "</p>" +
         (d.url ? '<span class="eco-visit">Visit site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>' : "");
       listEl.appendChild(item);
     });
   }
 
-  // cities arguments are arrays; a card or pin matches if they share any city
-  function citiesAttr(el) { return (el.getAttribute("data-cities") || "").split("|"); }
-  function overlaps(a, b) { return !!a && !!b && a.some(function (c) { return b.indexOf(c) !== -1; }); }
-  function highlightCity(cities) {
-    listEl.querySelectorAll(".eco-item").forEach(function (it) { it.classList.toggle("hl", overlaps(cities, citiesAttr(it))); });
+  // ---- linking pins and cards (by organization id) ----
+  var selectedIds = null;
+  function idsAttr(el) { return (el.getAttribute("data-ids") || "").split("|").map(Number); }
+  function overlaps(a, b) { return !!a && !!b && a.some(function (v) { return b.indexOf(v) !== -1; }); }
+  function highlightCards(ids) {
+    listEl.querySelectorAll(".eco-item").forEach(function (it) { it.classList.toggle("hl", !!ids && ids.indexOf(Number(it.getAttribute("data-id"))) !== -1); });
   }
-  function highlightPins(cities) {
-    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) { p.classList.toggle("hl", overlaps(cities, citiesAttr(p))); });
+  function highlightPins(ids) {
+    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) { p.classList.toggle("hl", overlaps(ids, idsAttr(p))); });
   }
-  function selectCity(cities) {
-    selectedCity = cities;
-    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) {
-      p.classList.toggle("sel", !!cities && citiesAttr(p).join("|") === cities.join("|"));
-    });
-    highlightCity(cities);
+  function select(ids) {
+    selectedIds = ids;
+    pinLayer.querySelectorAll(".eco-pin").forEach(function (p) { p.classList.toggle("sel", overlaps(ids, idsAttr(p))); });
+    highlightCards(ids);
   }
-  function scrollToCity(cities) {
+  function scrollToIds(ids) {
     var cards = listEl.querySelectorAll(".eco-item");
-    for (var i = 0; i < cards.length; i++) if (overlaps(cities, citiesAttr(cards[i]))) { cards[i].scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    for (var i = 0; i < cards.length; i++) if (ids.indexOf(Number(cards[i].getAttribute("data-id"))) !== -1) { cards[i].scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
   }
 
-  // hovering a directory card lights up every marker for its locations
+  // hovering a directory card lights up every marker holding that organization
   listEl.addEventListener("mouseover", function (e) {
     var it = e.target.closest(".eco-item");
-    if (it && !it.classList.contains("out-of-state")) highlightPins(citiesAttr(it));
+    if (it && !it.classList.contains("out-of-state")) highlightPins([Number(it.getAttribute("data-id"))]);
   });
   listEl.addEventListener("mouseout", function (e) {
-    if (e.target.closest(".eco-item")) highlightPins(null);
+    if (e.target.closest(".eco-item")) highlightPins(selectedIds);
   });
 
   function setCat(cat) {
     activeCat = cat;
-    selectCity(null);
+    select(null);
     Array.prototype.forEach.call(filtersEl.children, function (b) {
       var on = b.textContent.indexOf(cat) === 0;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", String(on));
     });
     hideTip();
-    renderPins();
+    renderPins(true);
     renderList();
   }
 
   // initial paint
-  renderPins();
+  renderPins(true);
   renderList();
 
   // expose for tests

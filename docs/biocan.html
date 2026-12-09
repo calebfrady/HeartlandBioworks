@@ -136,6 +136,10 @@
       </div>
       <div class="fund-desc-wrap">
         <p class="fund-desc">Support Indiana's biotech innovation ecosystem and accelerate biotech commercialization through funded access to Indiana's CDMO and scale-up infrastructure.</p>
+        <div class="fund-apply" data-apply hidden>
+          <a class="fund-apply-btn" data-apply-link href="#biocan-grants" target="_blank" rel="noopener noreferrer">Apply Now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+          <span class="fund-apply-sub">via SurveyMonkey Apply<span data-apply-when></span></span>
+        </div>
       </div>
     </div>
 
@@ -154,12 +158,12 @@
 <!-- ══ ZONE 2 — Program materials + timeline ══ -->
 <section class="zone zone-tint" id="program-materials">
   <div class="container">
-    <h3 class="sub-head">Summer 2026 Program Materials</h3>
+    <h3 class="sub-head">Winter 2027 Program Materials</h3>
     <div class="rescards">
       <a class="rescard reveal" data-doc="guidelines" href="#biocan-grants">
         <span class="rescard-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V7z"/><path d="M14 2v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
         <span class="rescard-body">
-          <h4>Summer 2026 Program Guidelines</h4>
+          <h4>Winter 2027 Program Guidelines</h4>
           <p>Please review all program guidelines for eligible activities and more information.</p>
           <span class="rescard-link">View Program Guidelines <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </span>
@@ -332,11 +336,15 @@ window.addEventListener('load',postH);window.addEventListener('resize',postH);se
       then they render disabled with a "pending" note rather than
       pointing at a fabricated destination.
    ============================================================ */
-/* Summer 2026 Program Guidelines (PDF, hosted on heartlandbioworks.com) */
-var BIOCAN_PROGRAM_GUIDELINES_URL = "assets/documents/BioCAN-Grant-Program-Guidelines-Summer-2026.pdf";   /* prior round, kept as a reference for Winter 2027 */
+/* Winter 2027 Program Guidelines (PDF, hosted on heartlandbioworks.com).
+   The Summer 2026 edition stays in assets/documents/ for reference. */
+var BIOCAN_PROGRAM_GUIDELINES_URL = "assets/documents/BioCAN-Grant-Program-Guidelines-Winter-2027.pdf";
 /* Excel budget template, served from this repo so the link never breaks */
 var BIOCAN_BUDGET_TEMPLATE_URL    = "assets/BioCAN-Grant-Budget-Template-v02.xlsx";
-var BIOCAN_APPLICATION_URL        = "";   /* TODO: live application URL, when a cycle is open */
+var BIOCAN_APPLICATION_URL        = "https://biocan.smapply.us/";   /* SurveyMonkey Apply; empty hides the Apply button */
+/* Winter 2027 cycle window, used for the Apply button's subtext */
+var BIOCAN_CYCLE_OPENS  = "2026-12-15T00:00:00-05:00";
+var BIOCAN_CYCLE_CLOSES = "2027-01-29T23:59:59-05:00";
 
 (function () {
   "use strict";
@@ -359,6 +367,19 @@ var BIOCAN_APPLICATION_URL        = "";   /* TODO: live application URL, when a 
   });
   var note = document.querySelector("[data-doc-note]");
   if (note && !anyMissing) note.style.display = "none";
+
+  /* Apply Now button: hidden until an application URL is set; the
+     subtext follows the cycle window so it never needs a hand edit. */
+  var applyWrap = document.querySelector("[data-apply]");
+  if (applyWrap && BIOCAN_APPLICATION_URL) {
+    applyWrap.querySelector("[data-apply-link]").setAttribute("href", BIOCAN_APPLICATION_URL);
+    var when = applyWrap.querySelector("[data-apply-when]"), now = new Date();
+    var opens = new Date(BIOCAN_CYCLE_OPENS), closes = new Date(BIOCAN_CYCLE_CLOSES);
+    if (now < opens) when.textContent = " \u00b7 Application opens Dec. 15, 2026";
+    else if (now <= closes) when.textContent = " \u00b7 Closes Jan. 29, 2027, 11:59 PM EST";
+    else when.textContent = " \u00b7 Winter 2027 cycle closed";
+    applyWrap.hidden = false;
+  }
 
   /* 2. Accordions — semantic buttons, aria-expanded, keyboard native. */
   document.querySelectorAll(".acc-btn").forEach(function (btn) {

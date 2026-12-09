@@ -135,7 +135,18 @@
 .eco-pin-ring{fill:none;stroke:#7DD580;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity 140ms;}
 .eco-pin-count{fill:#0a2036;font-family:'Inter',system-ui,sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
 @keyframes ecoPop{from{opacity:0;transform:scale(.2);}to{opacity:1;transform:scale(1);}}
-.eco-citylabel{fill:rgba(255,255,255,.95);font:700 9.5px 'Inter',system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;}
+.eco-citylabel{fill:rgba(255,255,255,.95);font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.02em;pointer-events:none;transition:opacity 200ms;}
+svg.eco-citylevel .eco-citylabel{opacity:0;}
+.eco-sitelabel{fill:rgba(255,255,255,.96);font-family:'Inter',system-ui,sans-serif;font-weight:700;dominant-baseline:central;pointer-events:none;}
+.eco-pin-site .eco-sitelabel{transition:fill 160ms;}
+.eco-pin.hl .eco-sitelabel,.eco-pin.sel .eco-sitelabel,.eco-pin:hover .eco-sitelabel{fill:#7DD580;}
+.eco-still .eco-pin-dot{animation:none;}
+.eco-flying .eco-pin{pointer-events:none;}
+.eco-back{position:absolute;left:14px;top:14px;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:100px;border:1px solid rgba(255,255,255,.22);background:rgba(8,33,53,.78);color:#fff;font:700 .78rem/1 'Inter',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px);transition:background 160ms;}
+.eco-back:hover{background:var(--hb-green);color:#07223a;border-color:transparent;}
+.eco-back:focus-visible{outline:2px solid var(--hb-green);outline-offset:2px;}
+.eco-back[hidden]{display:none;}
+.eco-tip .eco-tip-addr{color:var(--hb-text);font-weight:600;margin-bottom:6px;}
 
 .eco-tip{position:absolute;z-index:5;min-width:180px;max-width:240px;background:#fff;border:1px solid var(--hb-border);border-radius:12px;box-shadow:0 16px 40px rgba(8,24,40,.28);padding:12px 14px;font-family:'Inter',system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity 140ms,transform 140ms;}
 .eco-tip.show{opacity:1;transform:translateY(0);}
@@ -162,7 +173,8 @@
 .eco-item:hover .eco-visit{color:var(--hb-navy);}
 .eco-item:hover .eco-visit svg{transform:translate(2px,-2px);}
 .eco-item h4{margin:0 0 4px;font:700 1rem/1.35 'Manrope','Inter',system-ui,sans-serif;color:var(--hb-text);}
-.eco-item .eco-loc{font-size:.8rem;font-weight:500;color:var(--hb-muted);margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.eco-item .eco-loc{font-size:.8rem;font-weight:500;color:var(--hb-muted);margin-bottom:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.45;}
+.eco-item .eco-loc svg{margin-top:2px;}
 .eco-item .eco-loc svg{width:12px;height:12px;stroke:var(--hb-muted);fill:none;stroke-width:2;flex-shrink:0;}
 .eco-item .eco-cat{display:inline-block;font:700 .66rem/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--hb-green2);background:rgba(62,178,72,.1);padding:4px 9px;border-radius:100px;margin-bottom:10px;}
 .eco-item p{margin:0;font-size:.85rem;line-height:1.6;color:var(--hb-muted);}
@@ -512,8 +524,16 @@
 .fund-amount{font:800 clamp(2.9rem,5.4vw,3.6rem)/1 'Manrope',system-ui,sans-serif;
   color:var(--hb-green);letter-spacing:-.035em;margin-bottom:14px;}
 .fund-sub{font:600 1.02rem/1.4 'Inter',system-ui,sans-serif;color:rgba(255,255,255,.88);}
-.fund-desc-wrap{padding:52px 48px;border-left:1px solid rgba(255,255,255,.16);display:flex;align-items:center;}
+.fund-desc-wrap{padding:52px 48px;border-left:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
 .fund-desc{font:400 .97rem/1.78 'Inter',system-ui,sans-serif;color:rgba(255,255,255,.76);margin:0;}
+/* Apply Now: sits under the description on the panel's right side */
+.fund-apply{display:flex;flex-direction:column;gap:9px;align-items:flex-start;margin-top:24px;}
+.fund-apply[hidden]{display:none;}
+.fund-apply-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:10px;background:var(--hb-green);color:#07223a;text-decoration:none;font:800 .96rem/1 'Manrope',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:background 160ms,transform 160ms;}
+.fund-apply-btn:hover{background:#7DD580;transform:translateY(-1px);}
+.fund-apply-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.fund-apply-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.fund-apply-sub{font:500 .78rem/1.5 'Inter',system-ui,sans-serif;color:rgba(255,255,255,.68);}
 /* the .reveal.vis fade-in also sets opacity, so out-rank it or a pending card looks live */
 [data-doc].is-pending,[data-doc].is-pending.reveal.vis{opacity:.5;pointer-events:none;}
 .fund-note{font:400 .82rem/1.6 'Inter',system-ui,sans-serif;color:var(--hb-muted);margin-top:16px;}
