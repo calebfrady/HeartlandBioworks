@@ -59,6 +59,20 @@
     .cta-box{background:linear-gradient(135deg,#0a3a50 0%,#0D5A70 100%);border-radius:24px;padding:64px 56px;text-align:center;}
     .cta-box h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:16px;}
     .cta-box p{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.62);max-width:500px;margin:0 auto 32px;}
+    /* awardees preview card (draft) */
+    .aw-preview{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center;padding:42px 46px;background:#fff;border:1px solid var(--border);border-radius:22px;transition:border-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 200ms var(--ease);}
+    .aw-preview:hover{border-color:var(--navy);box-shadow:0 16px 40px rgba(13,69,104,.10);transform:translateY(-2px);}
+    .aw-preview-copy h2{margin:0 0 12px;font:800 1.65rem/1.25 'Manrope',system-ui,sans-serif;color:var(--text);letter-spacing:-.025em;}
+    .aw-preview-copy p{margin:0 0 22px;font:400 .95rem/1.7 'Inter',system-ui,sans-serif;color:var(--muted);max-width:46ch;}
+    .aw-preview-copy .hbc-cta{margin-top:0;}
+    .aw-preview:hover .hbc-cta{background:var(--green2);}
+    .aw-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+    .aw-pv{height:82px;display:flex;align-items:center;justify-content:center;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;}
+    .aw-pv img{max-height:100%;max-width:100%;object-fit:contain;}
+    .aw-pv.is-placeholder{border-style:dashed;}
+    .aw-pv .aw-mark{font:800 .78rem/1.2 'Manrope',system-ui,sans-serif;color:#9AAEC1;text-align:center;letter-spacing:-.01em;}
+    @media(max-width:900px){.aw-preview{grid-template-columns:1fr;gap:28px;padding:30px 26px;}}
+    @media(max-width:520px){.aw-preview-grid{grid-template-columns:repeat(3,1fr);}.aw-pv{height:68px;}}
     .reveal{opacity:0;transform:translateY(20px);transition:opacity 550ms var(--ease),transform 550ms var(--ease);}.reveal.vis{opacity:1;transform:translateY(0);}
     @media(max-width:1024px){.overview-grid{grid-template-columns:1fr;gap:40px;}.cdmo-grid{grid-template-columns:1fr;}.funding-types{grid-template-columns:1fr;}.metrics-grid{grid-template-columns:1fr;}}
     @media(max-width:768px){.section{padding:64px 0;}.cta-box{padding:44px 28px;}}
@@ -152,6 +166,21 @@
       <div class="fstat"><dt>Characteristics</dt><dd>Non-Dilutive<br>Fixed Amount Award</dd></div>
     </dl>
     <p class="stat-note">Please see guidelines linked below for eligible types of activities and more information.</p>
+  </div>
+</section>
+
+<!-- ══ ZONE 1b — Awardees preview (DRAFT: links to biocan-awardees) ══ -->
+<section class="zone" id="awardees" style="padding:0 0 104px;">
+  <div class="container">
+    <a class="aw-preview reveal" href="biocan-awardees" aria-label="Meet the BioCAN Grant Awardees">
+      <div class="aw-preview-copy">
+        <span class="gz-eyebrow">Awardees</span>
+        <h2>Meet the BioCAN Grant Awardees</h2>
+        <p><span data-aw-count>Eight</span> Indiana companies have been funded so far. See who they are and the CDMO and laboratory projects their awards support.</p>
+        <span class="hbc-cta">Meet the Awardees <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="aw-preview-grid" data-aw-preview aria-hidden="true"></div>
+    </a>
   </div>
 </section>
 
@@ -430,5 +459,21 @@ var BIOCAN_CYCLE_CLOSES = "2027-01-29T23:59:59-05:00";
 </script>
 <script src="assets/site.js" defer></script>
 <script src="assets/ecosystem-map.js" defer></script>
+<script src="assets/awardees.js" defer></script>
+<script>
+/* Awardees preview tiles (draft) */
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector("[data-aw-preview]"), data = window.BIOCAN_AWARDEES || [];
+  if (!box || !data.length) return;
+  var words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"];
+  var cnt = document.querySelector("[data-aw-count]"); if (cnt) cnt.textContent = words[data.length] || data.length;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  box.innerHTML = data.slice(0, 8).map(function (d) {
+    return '<div class="aw-pv' + (d.placeholder ? " is-placeholder" : "") + '">' +
+      (d.logo ? '<img src="' + esc(d.logo) + '" alt="" loading="lazy" />' : '<span class="aw-mark">' + esc(d.name) + '</span>') + '</div>';
+  }).join("");
+});
+</script>
+
 </body>
 </html>

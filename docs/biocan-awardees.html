@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet the BioCAN Grant Awardees | Heartland BioWorks</title>
+  <meta name="description" content="The Indiana biomanufacturing companies funded through BioCAN Grants, and the CDMO and laboratory projects their awards support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    :root{--navy:#0D4568;--green:#3EB248;--green2:#00843D;--pale:#7DD580;--bg:#fff;--bg2:#F7F9FB;--dark:#082D46;--border:#E6EAF0;--text:#102A43;--muted:#627D98;--ease:cubic-bezier(.2,0,0,1);}
+    *,*::before,*::after{box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    h1,h2,h3,h4{font-family:'Manrope','Inter',system-ui,sans-serif;margin:0;}p{margin:0;}a{color:inherit;text-decoration:none;}img{display:block;max-width:100%;}
+    .container{width:min(calc(100% - 48px),1280px);margin:0 auto;}
+
+    /* draft notice: delete this block and the element when the page goes live */
+    .draft-note{background:#FFF4D6;color:#5C4300;border-bottom:1px solid #F3DFA2;font:600 .82rem/1.4 'Inter',system-ui,sans-serif;text-align:center;padding:9px 16px;}
+
+    /* hero */
+    .prog-hero{position:relative;padding:56px 0 72px;background:var(--navy);overflow:hidden;}
+    .prog-hero::after{content:'';position:absolute;right:-12%;top:-30%;width:58%;height:170%;background:radial-gradient(closest-side,rgba(62,178,72,.22),transparent 70%);pointer-events:none;}
+    .prog-hero .container{position:relative;z-index:2;}
+    .hero-tag{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;background:rgba(62,178,72,.15);border:1px solid rgba(62,178,72,.3);border-radius:100px;font-size:.76rem;font-weight:700;color:var(--pale);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;}
+    .prog-hero h1{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.06;color:#fff;margin-bottom:18px;max-width:14ch;}
+    .prog-hero p.lead{font-size:1.08rem;line-height:1.72;color:rgba(255,255,255,.72);max-width:600px;margin-bottom:32px;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+    .hero-cta{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:var(--green);color:#07223a;border-radius:8px;font-size:.98rem;font-weight:700;transition:background 200ms,transform 200ms;}
+    .hero-cta:hover{background:var(--pale);transform:translateY(-1px);}
+    .hero-cta.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);}
+    .hero-cta.ghost:hover{background:rgba(255,255,255,.14);}
+    .hero-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+    .hero-metrics{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;}
+    .hm-item{display:flex;flex-direction:column;gap:4px;}
+    .hm-num{font-family:'Manrope',system-ui,sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;}
+    .hm-num em{font-style:normal;color:var(--pale);}
+    .hm-label{font-size:.84rem;color:rgba(255,255,255,.6);}
+
+    /* awardee grid */
+    .zone{padding:88px 0 96px;}
+    .aw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px;}
+    .aw-filters{display:flex;gap:8px;flex-wrap:wrap;}
+    .aw-filter{appearance:none;border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:100px;padding:8px 16px;font:700 .82rem/1 'Inter',system-ui,sans-serif;cursor:pointer;transition:all 160ms var(--ease);}
+    .aw-filter:hover{border-color:var(--navy);color:var(--navy);}
+    .aw-filter.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+    .aw-filter:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+    .aw-count{font:600 .88rem/1 'Inter',system-ui,sans-serif;color:var(--muted);}
+
+    .aw-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:18px;}
+    .aw-tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:26px 18px 20px;background:#fff;border:1px solid var(--border);border-radius:16px;cursor:pointer;appearance:none;font:inherit;color:inherit;transition:transform 200ms var(--ease),box-shadow 200ms var(--ease),border-color 200ms var(--ease);}
+    .aw-tile:hover,.aw-tile:focus-visible{transform:translateY(-3px);border-color:var(--green);box-shadow:0 12px 28px rgba(13,69,104,.10);outline:none;}
+    .aw-tile.open{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset,0 12px 28px rgba(13,69,104,.10);}
+    .aw-tile.is-placeholder{border-style:dashed;}
+    .aw-logo{height:64px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+    .aw-logo img{max-height:100%;max-width:84%;width:auto;object-fit:contain;}
+    .aw-mark{font:800 1.05rem/1.15 'Manrope',system-ui,sans-serif;color:var(--navy);letter-spacing:-.02em;padding:0 6px;}
+    .is-placeholder .aw-mark{color:#9AAEC1;}
+    .aw-name{font:700 .92rem/1.3 'Inter',system-ui,sans-serif;color:var(--text);}
+    .aw-city{margin-top:4px;font:500 .78rem/1.3 'Inter',system-ui,sans-serif;color:var(--muted);}
+    .aw-more{margin-top:12px;display:inline-flex;align-items:center;gap:5px;font:700 .74rem/1 'Inter',system-ui,sans-serif;color:var(--green2);opacity:0;transform:translateY(4px);transition:opacity 160ms,transform 160ms;}
+    .aw-tile:hover .aw-more,.aw-tile:focus-visible .aw-more,.aw-tile.open .aw-more{opacity:1;transform:none;}
+    .aw-more svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms var(--ease);}
+    .aw-tile.open .aw-more svg{transform:rotate(180deg);}
+    .aw-tile.open::after{content:'';position:absolute;left:50%;bottom:-19px;width:18px;height:18px;background:var(--bg2);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:translateX(-50%) rotate(45deg);z-index:2;}
+
+    /* detail panel: inserted after the row of the open tile, spanning the grid */
+    .aw-detail{grid-column:1 / -1;display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start;padding:34px 36px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;animation:awIn 260ms var(--ease);}
+    @keyframes awIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+    .aw-detail-logo{background:#fff;border:1px solid var(--border);border-radius:14px;height:150px;display:flex;align-items:center;justify-content:center;padding:22px;}
+    .aw-detail-logo img{max-height:100%;max-width:100%;object-fit:contain;}
+    .aw-detail-logo .aw-mark{font-size:1.4rem;}
+    .aw-detail h3{font:800 1.45rem/1.2 'Manrope',system-ui,sans-serif;color:var(--text);letter-spacing:-.025em;margin-bottom:8px;}
+    .aw-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font:600 .88rem/1.4 'Inter',system-ui,sans-serif;color:var(--muted);}
+    .aw-meta span,.aw-meta a{display:inline-flex;align-items:center;gap:7px;}
+    .aw-meta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+    .aw-meta a{color:var(--green2);}
+    .aw-meta a:hover{text-decoration:underline;}
+    .aw-detail p{font:400 .98rem/1.75 'Inter',system-ui,sans-serif;color:var(--text);max-width:72ch;}
+    .aw-partner{margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:rgba(62,178,72,.10);border-radius:8px;font:600 .82rem/1.3 'Inter',system-ui,sans-serif;color:var(--green2);}
+    .aw-cycle-chip{display:inline-flex;align-items:center;padding:4px 10px;background:rgba(13,69,104,.08);color:var(--navy);border-radius:100px;font:700 .72rem/1 'Inter',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;}
+    .aw-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+    .aw-close:hover{color:var(--text);border-color:var(--navy);}
+    .aw-close svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;}
+    .aw-detail{position:relative;}
+    .aw-empty{padding:44px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:16px;}
+
+    /* responsive column counts; the script reads --cols to place the panel */
+    @media(max-width:1180px){.aw-grid{--cols:4;}}
+    @media(max-width:900px){.aw-grid{--cols:3;}.aw-detail{grid-template-columns:1fr;gap:22px;padding:26px 22px;}.aw-detail-logo{height:120px;max-width:260px;}}
+    @media(max-width:600px){.aw-grid{--cols:2;gap:12px;}.aw-tile{padding:20px 12px 16px;}.aw-logo{height:52px;}.zone{padding:64px 0 72px;}}
+
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity 550ms var(--ease),transform 550ms var(--ease);}.reveal.vis{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+<body data-page="programs" data-breadcrumb="Programs > BioCAN > Awardees">
+<div id="hb-header"></div>
+
+<div class="draft-note">Draft for review. Placeholder logos, locations and descriptions are shown with dashed outlines until final content arrives.</div>
+
+<section class="prog-hero">
+  <div class="container">
+    <div class="hero-tag">BioCAN Grants</div>
+    <h1>Meet the BioCAN Grant Awardees</h1>
+    <p class="lead">The Indiana biomanufacturing companies funded through BioCAN Grants, and the CDMO and laboratory projects their awards make possible. Select a company to read about its project.</p>
+    <div class="hero-btns">
+      <a href="#awardees" class="hero-cta">Explore the Awardees <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="biocan#biocan-grants" class="hero-cta ghost">About BioCAN Grants</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hm-item"><div class="hm-num"><em data-aw-total>8</em></div><div class="hm-label">Companies funded</div></div>
+      <div class="hm-item"><div class="hm-num"><em data-aw-cycles>1</em></div><div class="hm-label">Grant cycles completed</div></div>
+      <div class="hm-item"><div class="hm-num"><em>$50K–$500K</em></div><div class="hm-label">Individual award range</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="awardees">
+  <div class="container">
+    <div class="aw-head">
+      <div>
+        <span class="gz-eyebrow">Awardees</span>
+        <h2 class="gz-title">Funded Companies</h2>
+        <p class="gz-lead">Each award offsets the cost of working with an Indiana CDMO, laboratory or scale-up partner. Click a logo for the company's location, website and project summary.</p>
+      </div>
+      <div>
+        <div class="aw-filters" data-aw-filters role="tablist" aria-label="Filter by grant cycle"></div>
+      </div>
+    </div>
+    <div class="aw-grid" data-aw-grid aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="zone" id="apply" style="padding:0 0 104px;">
+  <div class="container">
+    <div class="cta-slim reveal vis">
+      <div>
+        <span class="gz-eyebrow">Next Cycle</span>
+        <h2>Winter 2027 applications open December 15, 2026</h2>
+        <p>BioCAN Grants fund Indiana companies' work with CDMO, laboratory and scale-up partners. Review the program guidelines and apply through SurveyMonkey Apply.</p>
+      </div>
+      <a class="cta-slim-action" href="biocan#biocan-grants">Explore BioCAN Grants <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div id="hb-footer"></div>
+
+<script>
+function postH(){window.parent.postMessage({type:'resize',height:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight)},'*');}
+if('ResizeObserver' in window) new ResizeObserver(postH).observe(document.body);
+window.addEventListener('load',postH);window.addEventListener('resize',postH);setTimeout(postH,300);setTimeout(postH,900);
+</script>
+<script src="assets/site.js" defer></script>
+<script src="assets/awardees.js"></script>
+<script>
+(function () {
+  var DATA = (window.BIOCAN_AWARDEES || []).map(function (d, i) { d.id = i; return d; });
+  var grid = document.querySelector("[data-aw-grid]");
+  var filters = document.querySelector("[data-aw-filters]");
+  var cycles = DATA.map(function (d) { return d.cycle; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; });
+  var activeCycle = "All", openId = null;
+
+  document.querySelector("[data-aw-total]").textContent = DATA.length;
+  document.querySelector("[data-aw-cycles]").textContent = cycles.length;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function host(u) { return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
+  function logoHtml(d) {
+    return d.logo ? '<img src="' + esc(d.logo) + '" alt="' + esc(d.name) + ' logo" loading="lazy" />'
+                  : '<span class="aw-mark" aria-hidden="true">' + esc(d.name) + '</span>';
+  }
+  function cols() { return parseInt(getComputedStyle(grid).getPropertyValue("--cols")) || 5; }
+  function visible() { return DATA.filter(function (d) { return activeCycle === "All" || d.cycle === activeCycle; }); }
+
+  function renderFilters() {
+    if (cycles.length < 2) { filters.hidden = true; return; }   // one cycle: nothing to filter yet
+    filters.innerHTML = ["All"].concat(cycles).map(function (c) {
+      return '<button type="button" class="aw-filter' + (c === activeCycle ? " on" : "") + '" data-cycle="' + esc(c) + '" role="tab" aria-selected="' + (c === activeCycle) + '">' + esc(c) + '</button>';
+    }).join("");
+  }
+  filters.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cycle]"); if (!b) return;
+    activeCycle = b.getAttribute("data-cycle"); openId = null; renderFilters(); render();
+  });
+
+  function detailHtml(d) {
+    var site = d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>' + esc(host(d.url)) + '</a>' : "";
+    return '<div class="aw-detail" role="region" aria-label="' + esc(d.name) + ' project details">' +
+      '<button type="button" class="aw-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="aw-detail-logo">' + logoHtml(d) + '</div>' +
+      '<div>' +
+        (d.cycle ? '<span class="aw-cycle-chip">' + esc(d.cycle) + ' Awardee</span>' : "") +
+        '<h3>' + esc(d.name) + '</h3>' +
+        '<div class="aw-meta">' +
+          '<span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' + esc(d.city) + '</span>' + site +
+        '</div>' +
+        '<p>' + esc(d.blurb) + '</p>' +
+        (d.partner ? '<div class="aw-partner">Indiana project partner: ' + esc(d.partner) + '</div>' : "") +
+      '</div>' +
+    '</div>';
+  }
+
+  function render() {
+    var list = visible(), n = cols(), html = "";
+    if (!list.length) { grid.innerHTML = '<div class="aw-empty" style="grid-column:1/-1">No awardees in this cycle yet.</div>'; return; }
+    list.forEach(function (d, i) {
+      html += '<button type="button" class="aw-tile' + (d.placeholder ? " is-placeholder" : "") + (d.id === openId ? " open" : "") + '" data-id="' + d.id + '" aria-expanded="' + (d.id === openId) + '">' +
+        '<div class="aw-logo">' + logoHtml(d) + '</div>' +
+        '<div class="aw-name">' + esc(d.name) + '</div>' +
+        '<div class="aw-city">' + esc(d.city) + '</div>' +
+        '<span class="aw-more">View project <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>' +
+      '</button>';
+      // the detail panel follows the last tile of the open tile's row
+      var endOfRow = (i + 1) % n === 0 || i === list.length - 1;
+      if (endOfRow && openId != null) {
+        var rowStart = Math.floor(i / n) * n;
+        var openIdx = list.findIndex(function (x) { return x.id === openId; });
+        if (openIdx >= rowStart && openIdx <= i) html += detailHtml(list[openIdx]);
+      }
+    });
+    grid.innerHTML = html;
+    postH();
+  }
+
+  grid.addEventListener("click", function (e) {
+    if (e.target.closest(".aw-close")) { openId = null; render(); return; }
+    var t = e.target.closest(".aw-tile"); if (!t) return;
+    var id = parseInt(t.getAttribute("data-id"));
+    openId = openId === id ? null : id;
+    render();
+    if (openId != null) {
+      var panel = grid.querySelector(".aw-detail");
+      if (panel) { var r = panel.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openId != null) { openId = null; render(); } });
+  var lastCols = cols();
+  window.addEventListener("resize", function () { if (cols() !== lastCols) { lastCols = cols(); render(); } });
+
+  renderFilters(); render();
+})();
+</script>
+</body>
+</html>
